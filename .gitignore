@@ -1,0 +1,50 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.key
+.notif_secret.key
+vapid_keys.json
+backend/vapid_keys.json
+
+# SQLite Database & WAL Files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/
+/data/
+
+# Python Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend (Node / Vite / Build)
+node_modules/
+frontend/dist/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

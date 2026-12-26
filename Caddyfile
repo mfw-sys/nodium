@@ -1,0 +1,5 @@
+{$SITE_ADDRESS::80} {
+	reverse_proxy nodium:8000 {
+		flush_interval -1
+	}
+}

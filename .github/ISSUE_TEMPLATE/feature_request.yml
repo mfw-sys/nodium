@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new feature or enhancement for nodium
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What NOC or monitoring problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, UI, or API you have in mind.
+    validations:
+      required: true

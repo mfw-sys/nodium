@@ -1,0 +1,14 @@
+data/
+*.db
+*.db-*
+*.key
+.notif_secret.key
+vapid_keys.json
+backend/vapid_keys.json
+.env
+.git
+.venv
+venv/
+__pycache__/
+node_modules/
+frontend/dist/
