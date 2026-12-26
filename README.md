@@ -7,8 +7,9 @@
 Monitor ICMP latency, SNMP interfaces & custom OID tables, synthetic HTTP/TCP/SSL/DNS services, and automated MTR path diagnostics — all inside a single Docker container.
 
 [![Documentation](https://img.shields.io/badge/Docs-nodium--docs.netlify.app-635BFF?style=for-the-badge&logo=readthedocs&logoColor=white)](https://nodium-docs.netlify.app/)
+[![GHCR](https://img.shields.io/badge/GHCR-ghcr.io%2Fmfw--sys%2Fnodium_(amd64%20%7C%20arm64)-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/mfw-sys/nodium/pkgs/container/nodium)
+[![CI](https://img.shields.io/github/actions/workflow/status/mfw-sys/nodium/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/mfw-sys/nodium/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-30B130?style=for-the-badge)](./LICENSE)
-[![Docker Ready](https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://nodium-docs.netlify.app/guide/installation)
 
 **[Read the Documentation](https://nodium-docs.netlify.app/)** · **[Quick Start](https://nodium-docs.netlify.app/guide/quick-start)** · **[REST API](https://nodium-docs.netlify.app/reference/rest-api)** · **[Report Bug](https://github.com/mfw-sys/nodium/issues)**
 
@@ -39,6 +40,44 @@ Monitor ICMP latency, SNMP interfaces & custom OID tables, synthetic HTTP/TCP/SS
 
 ## Quick Start (Docker)
 
+### Option 1: Prebuilt Image from GHCR (Recommended — Fastest)
+
+Supports multi-arch (`linux/amd64` & `linux/arm64`, including Raspberry Pi and ARM VPS) with zero local build required. You can use the included [`docker-compose.ghcr.yml`](./docker-compose.ghcr.yml) or create a minimal `docker-compose.yml`:
+
+```yaml
+services:
+  nodium:
+    image: ghcr.io/mfw-sys/nodium:latest
+    container_name: nodium
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    cap_add:
+      - NET_RAW
+    sysctls:
+      net.ipv4.ping_group_range: "0 2147483647"
+    environment:
+      CORS_ORIGINS: http://localhost:8000
+      COOKIE_SECURE: "false"
+      TZ: UTC
+```
+
+Start the container:
+
+```bash
+docker compose up -d
+```
+
+Upgrade to the latest release anytime:
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+### Option 2: Build from Source
+
 ```bash
 git clone https://github.com/mfw-sys/nodium.git
 cd nodium
@@ -52,7 +91,7 @@ Verify that `mtr` is active inside the container:
 docker exec nodium mtr --version
 ```
 
-On first boot, sign in with username `admin` (or `ADMIN_USERNAME` from `.env`) and complete the one-time **TOTP Authenticator** setup.
+On first boot, open `http://localhost:8000` (or your Caddy domain), sign in with username `admin` (or `ADMIN_USERNAME` from `.env`), and complete the one-time **TOTP Authenticator** setup.
 
 > Need reverse proxy (Nginx/Caddy), SSL, or production setup? Follow the complete [Installation Guide](https://nodium-docs.netlify.app/guide/installation) and [Quick Start](https://nodium-docs.netlify.app/guide/quick-start) on the documentation site.
 
